@@ -8,8 +8,6 @@ import Partner from "@/components/Partner";
 import Service from "@/components/Service";
 
 export default function Home() {
-
-
   return (
     <main className="overflow-hidden">
       <Navbar />

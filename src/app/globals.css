@@ -17,8 +17,7 @@
 }
 
 body {
-  background-color: #FFFFFF;
-
+  background-color: #ffffff;
 }
 
 @layer utilities {
@@ -27,10 +26,13 @@ body {
   }
 }
 
-
 .maxwidth {
   max-width: 1280px;
+  width: 100%;
   margin: 0 auto;
+  @media (width<=1280px) {
+    padding: 0 0.8rem;
+  }
 }
 
 .para {
@@ -38,22 +40,25 @@ body {
   font-weight: 400;
   line-height: 26px;
   text-align: justified;
+  @media (width<=600px) {
+    font-size: 15px;
+  }
 }
 
 .blue {
-  color: #0A3A75;
+  color: #0a3a75;
 }
 
 .bg-blue {
-  background-color: #0A3A75;
+  background-color: #0a3a75;
 }
 
 .orange {
-  color: #FD5C01;
+  color: #fd5c01;
 }
 
 .bg-orange {
-  background-color: #FD5C01;
+  background-color: #fd5c01;
 }
 
 .atoChannel {
@@ -61,5 +66,4 @@ body {
   font-weight: 500;
   line-height: 48px;
   text-align: center;
-
 }
