@@ -1,6 +1,12 @@
-import React from "react";
+"use client"
 
 const Banner = () => {
+  const scrollToSection = (id) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
   return (
     <div className="flex justify-center items-center bg-blue py-16 px-5">
       <div className="maxwidth">
@@ -13,7 +19,7 @@ const Banner = () => {
             <br />
             Proposal
           </div>
-          <button className="justify-center self-center p-2.5 mt-6 text-base font-semibold bg-orange-600 rounded-lg max-md:px-5">
+          <button onClick={() => scrollToSection('service')} className="justify-center self-center p-2.5 mt-6 text-base font-semibold bg-orange-600 rounded-lg max-md:px-5">
             Explore Services
           </button>
         </div>

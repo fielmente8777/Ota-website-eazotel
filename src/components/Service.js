@@ -1,4 +1,3 @@
-import React from "react";
 
 const Service = () => {
   const datas = [
@@ -71,7 +70,7 @@ const Service = () => {
     },
   ];
   return (
-    <div className=" flex flex-col items-center py-10 bg-[#E8F1FD]">
+    <div id="service" className=" flex flex-col items-center py-10 bg-[#E8F1FD]">
       <div className="text-4xl font-bold leading-10 orange">
         <span className="font-medium blue">Our</span>{" "}
         <span className="orange">Services</span>
@@ -79,7 +78,7 @@ const Service = () => {
       <div className="maxwidth !mt-10">
         <div className="grid max-sm:grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
           {datas.map((data, index) => (
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2" key={index}>
               <div className="flex justify-center items-center py-2.5 w-[40px] h-10bg-[#E8F1FD] rounded-lg">
                 <img
                   loading="lazy"

@@ -1,4 +1,3 @@
-import React from "react";
 
 const About = () => {
   return (
@@ -11,10 +10,10 @@ const About = () => {
             </div>
             <div className="mt-6 para text-justify blue  max-md:w-full">
               Unlock the full potential of Online Travel Agency (OTA) platforms
-              with Fielmente's product eazotel, your gateway to unparalleled
+              with Fielmente&apos; s product eazotel, your gateway to unparalleled
               growth and visibility in the Travel industry. Our expertly crafted
               OTA optimization services are designed to significantly elevate
-              your resort or hotel's online presence, ensuring a broader reach
+              your resort or hotel&apos;s online presence, ensuring a broader reach
               and enhanced bookings. With Eazotel OTA distribution channel,
               experience the power of strategic distribution channel management
               that not only boosts your visibility but also drives substantial

@@ -1,7 +1,6 @@
 import Image from "next/image";
-import React from "react";
-import Logo from "../../public/EAZOTEL LOGO-09 1.svg";
 import Link from "next/link";
+import Logo from "../../public/EAZOTEL LOGO-09 1.svg";
 
 const Navbar = () => {
   return (
@@ -10,7 +9,7 @@ const Navbar = () => {
         <Image loading="lazy" src={Logo} alt="eazotel" className="h-[100%]" />
       </div>
       <Link
-        href="/"
+        href="tel:9528295631"
         className="flex items-center border border-[#FD5C01]  text-[#FD5C01] px-4 py-2 whitespace-nowrap rounded-md font-semibold"
       >
         <img
