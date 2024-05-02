@@ -64,13 +64,13 @@ const Partner = () => {
             },
           }}
           modules={[Autoplay, Navigation]}
-          // className="border border-[#A52323] justify-center items-center"
-          // className="w-full justify-center items-center"
+        // className="border border-[#A52323] justify-center items-center"
+        // className="w-full justify-center items-center"
         >
           {data.map((clint, index) => (
             <SwiperSlide key={index}>
               <div className="relative max-w-[120px] aspect-[4/2] flex justify-center">
-                <Image loading="lazy" src={clint} className="object-contain" />
+                <Image loading="lazy" src={clint} alt="client" className="object-contain" />
               </div>
             </SwiperSlide>
           ))}

@@ -9,6 +9,7 @@ const Footer = () => {
                 <Image
                     loading="lazy"
                     src={Logo}
+                    alt='eazotel'
                     className="max-w-full aspect-[2.86] w-[218px]"
                 />
                 <div className="flex gap-5 justify-between mt-7 w-full max-w-[1200px] max-md:flex-wrap max-md:max-w-full">
@@ -36,6 +37,7 @@ const Footer = () => {
                             <Link href="tel:9501868775" className="flex gap-2">
                                 <img
                                     loading="lazy"
+                                    alt='phone'
                                     src="https://cdn.builder.io/api/v1/image/assets/TEMP/6452b289998a3c444eb82762fa4d36aa1727e3c8725bda0eb7df67caddfd5dc3?"
                                     className="shrink-0 w-6 aspect-square"
                                 />
@@ -44,6 +46,7 @@ const Footer = () => {
                             <Link href="mailto:sachin@eazotel.com" className="flex gap-2 mt-5 whitespace-nowrap">
                                 <img
                                     loading="lazy"
+                                    alt='image'
                                     src="https://cdn.builder.io/api/v1/image/assets/TEMP/b59fd20728cbf8d7c5a06380f44cd8dae2eb4de4d50611b696cee2b8559c8299?"
                                     className="shrink-0 w-6 aspect-square"
                                 />

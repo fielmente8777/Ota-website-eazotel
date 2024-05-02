@@ -82,6 +82,7 @@ const Service = () => {
               <div className="flex justify-center items-center py-2.5 w-[40px] h-10bg-[#E8F1FD] rounded-lg">
                 <img
                   loading="lazy"
+                  alt="icon"
                   src={data.icon}
                   className="fill-orange-600 "
                 />

@@ -35,6 +35,7 @@ const OtaChannels = () => {
               <Image
                 loading="lazy"
                 src={otaImage}
+                alt="ota"
                 className="grow w-full aspect-[1.2] max-md:mt-9"
               />
             </div>
@@ -80,6 +81,7 @@ const OtaChannels = () => {
                               loading="lazy"
                               src={clint}
                               className=" max-w-full "
+                              alt="client"
                             />
                           </div>
                         </SwiperSlide>
