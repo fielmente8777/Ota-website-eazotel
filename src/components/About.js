@@ -1,61 +1,130 @@
-"use client"
+"use client";
 import { useState } from "react";
-
+import axios from "axios";
+import Image from "next/image";
 const About = () => {
+  // const host = "https://nexon.eazotel.com/eazotel/addEazotelClientQuery";
+  // const host = "https://nexon.eazotel.com/eazotel/addEazotelClientQuery";
 
-  const host = "https://nexon.eazotel.com/eazotel/addEazotelClientQuery";
+  // const [formData, setFormData] = useState({
+  //   username: "",
+  //   phone: "",
+  //   email: "",
+  //   message: "",
+  // });
 
-  const [formData, setFormData] = useState({
-    username: "",
-    phone: "",
-    email: "",
-    message: "",
-  });
+  // const handleChnage = (e) => {
+  //   const { name, value } = e.target;
 
-  const handleChnage = (e) => {
-    const { name, value } = e.target;
+  //   setFormData({
+  //     ...formData,
+  //     [name]: value,
+  //   });
+  // };
 
-    setFormData({
-      ...formData,
-      [name]: value,
-    });
-  };
+  // const handleSubmit = async (e) => {
+  //   e.preventDefault();
+  //   try {
+  //     const preparedData = {
+  //       "fullName": formData.username,
+  //       "Number": formData.phone,
+  //       "Email": formData.email,
+  //       "Business_Name": "",
+  //       "location": "",
+  //       "numberOfProperties": "",
+  //       "countryCode": "",
+  //       "Message": formData.message,
+  //     };
+  //     const response = await fetch(host, {
+  //       method: "POST",
+  //       headers: {
+  //         'Content-Type': 'application/json',
+  //       },
+  //       body: JSON.stringify(preparedData)
+  //     });
+
+  //     if (response.ok) {
+  //       console.log("Successfully submitted", response.status)
+  //     }
+  //   } catch (error) {
+  //     console.log("Error: ", error);
+  //   }
+
+  //   setFormData({
+  //     username: "",
+  //     phone: "",
+  //     email: "",
+  //     message: "",
+  //   });
+  // };
+
+  const [userName, setUserName] = useState("");
+  const [userEmail, setUserEmail] = useState("");
+  const [userMessage, setUserMessage] = useState("");
+  const [userHotelName, setUserHotelName] = useState("");
+  const [userPhone, setUserPhone] = useState("");
+  const [formRes, setFormRes] = useState(false);
+
+  const [selectedCategories, setSelectedCategories] = useState([]);
+
+  const [openPopup, setOpenPopup] = useState(false);
+  const [popupMsg, setPopupMsg] = useState("");
+  const [loader, setLoader] = useState(false);
+
+  // const router = useRouter();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    try {
-      const preparedData = {
-        "fullName": formData.username,
-        "Number": formData.phone,
-        "Email": formData.email,
-        "Business_Name": "",
-        "location": "",
-        "numberOfProperties": "",
-        "countryCode": "",
-        "Message": formData.message,
-      };
-      const response = await fetch(host, {
-        method: "POST",
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(preparedData)
-      });
+    setFormRes(true);
 
-
-      if (response.ok) {
-        console.log("Successfully submitted", response.status)
-      }
-    } catch (error) {
-      console.log("Error: ", error);
+    if (userPhone.length > 10) {
+      alert("Phone number should not exceed 10 digits.");
+      setLoader(false);
+      setFormRes(false);
+      return;
     }
 
-    setFormData({
-      username: "",
-      phone: "",
-      email: "",
-      message: "",
-    });
+    try {
+      setLoader(true);
+      const data = await axios.post(
+        "https://nexon.eazotel.com/eazotel/addcontacts",
+        {
+          Domain: "fielmente", // Replace with your actual domain value
+          email: userEmail,
+          Name: userName,
+          Contact: userPhone,
+          Subject: userHotelName,
+          Description: userMessage,
+        }
+      );
+      if (data.status) {
+        setLoader(false);
+        // router.push('/thank-you');
+        setPopupMsg("You information has been Received");
+        setOpenPopup(true);
+        setFormRes(true);
+        setUserName("");
+        setUserEmail("");
+        setUserMessage("");
+        setUserHotelName("");
+
+        setUserPhone("");
+      } else {
+        setLoader(false);
+        setPopupMsg("Something went wrong!");
+        setOpenPopup(false);
+        setFormRes(false);
+      }
+    } catch (error) {
+      setLoader(false);
+      console.error("Error submitting form:", error);
+      setFormRes(false);
+      alert("Something went wrong!");
+    }
+  };
+
+  const onClose = () => {
+    setOpenPopup(!openPopup);
   };
 
   return (
@@ -68,14 +137,14 @@ const About = () => {
             </div>
             <div className="mt-6 para text-justify blue  max-md:w-full">
               Unlock the full potential of Online Travel Agency (OTA) platforms
-              with Fielmente&apos; s product eazotel, your gateway to unparalleled
-              growth and visibility in the Travel industry. Our expertly crafted
-              OTA optimization services are designed to significantly elevate
-              your resort or hotel&apos;s online presence, ensuring a broader reach
-              and enhanced bookings. With Eazotel OTA distribution channel,
-              experience the power of strategic distribution channel management
-              that not only boosts your visibility but also drives substantial
-              revenue growth.
+              with Fielmente&apos; s product eazotel, your gateway to
+              unparalleled growth and visibility in the Travel industry. Our
+              expertly crafted OTA optimization services are designed to
+              significantly elevate your resort or hotel&apos;s online presence,
+              ensuring a broader reach and enhanced bookings. With Eazotel OTA
+              distribution channel, experience the power of strategic
+              distribution channel management that not only boosts your
+              visibility but also drives substantial revenue growth.
               <br />
               <br />
               Trust us to transform your OTA listings into compelling,
@@ -91,15 +160,19 @@ const About = () => {
         </div>
         <div className="flex lg:w-[35%]">
           <div className="flex flex-col w-full justify-center text-base leading-6 para max-md:mt-10">
-            <form onSubmit={handleSubmit} className="flex flex-col px-6 py-10 bg-[#0A3A75] rounded-xl shadow-sm max-md:px-5">
+            <form
+              onSubmit={handleSubmit}
+              className="flex flex-col px-6 py-10 bg-[#0A3A75] rounded-xl shadow-sm max-md:px-5"
+            >
               <div className="text-3xl leading-8 text-white">
                 Get in touch now!
               </div>
 
               <div className="flex flex-col justify-center items-start px-4  mt-6 w-full text-lg leading-6 bg-white rounded-xl max-md:px-5">
                 <div className="flex items-center gap-3 w-full">
-                  <img
-                    loading="lazy"
+                  <Image
+                    width={20}
+                    height={20}
                     alt="profile"
                     src="https://cdn.builder.io/api/v1/image/assets/TEMP/b10711ccacfc3c106dd026644a39a699c18287f7b2c8a8ff82f95baa087778d5?"
                     className="shrink-0 w-6 aspect-square"
@@ -107,8 +180,8 @@ const About = () => {
                   <input
                     placeholder="Your Name*"
                     name="username"
-                    value={formData.username}
-                    onChange={handleChnage}
+                    value={userName}
+                    onChange={(e) => setUserName(e.target.value)}
                     required
                     className=" outline-none py-3.5 rounded-xl w-full"
                   />
@@ -117,8 +190,9 @@ const About = () => {
 
               <div className="flex flex-col justify-center items-start px-4  mt-4 w-full bg-white rounded-xl max-md:pr-5">
                 <div className="flex items-center gap-3 w-full">
-                  <img
-                    loading="lazy"
+                  <Image
+                    width={20}
+                    height={20}
                     alt="profile"
                     src="https://cdn.builder.io/api/v1/image/assets/TEMP/39902acf7e91a83df87a202679d26a7efdce89f770db0e854880fc0b18ccfb82?"
                     className="shrink-0 w-6 aspect-square"
@@ -126,8 +200,8 @@ const About = () => {
                   <input
                     placeholder="Phone Number*"
                     name="phone"
-                    value={formData.phone}
-                    onChange={handleChnage}
+                    value={userPhone}
+                    onChange={(e) => setUserPhone(e.target.value)}
                     required
                     className=" outline-none py-3.5 rounded-xl"
                   />
@@ -136,8 +210,9 @@ const About = () => {
 
               <div className="flex flex-col justify-center items-start px-4  mt-4 w-full whitespace-nowrap bg-white rounded-xl max-md:pr-5">
                 <div className="flex items-center gap-3 w-full">
-                  <img
-                    loading="lazy"
+                  <Image
+                    width={20}
+                    height={20}
                     alt="email"
                     src="https://cdn.builder.io/api/v1/image/assets/TEMP/4f8fd4ca7b55b0d9ad0379554778d09cd22839bae9eb2a77f3cf4015c9d5a230?"
                     className="shrink-0 w-6 aspect-square"
@@ -145,8 +220,8 @@ const About = () => {
                   <input
                     placeholder="Email*"
                     name="email"
-                    value={formData.email}
-                    onChange={handleChnage}
+                    value={userEmail}
+                    onChange={(e) => setUserEmail(e.target.value)}
                     required
                     className=" outline-none py-3.5 rounded-xl "
                   />
@@ -155,8 +230,9 @@ const About = () => {
 
               <div className="flex flex-col justify-center items-start px-4  mt-4 w-full whitespace-nowrap bg-white rounded-xl max-md:pr-5">
                 <div className="flex items-center gap-3 w-full">
-                  <img
-                    loading="lazy"
+                  <Image
+                    width={20}
+                    height={20}
                     alt="message"
                     src="https://cdn.builder.io/api/v1/image/assets/TEMP/03f3be718e7fc8d24a12c371bf7ceb0a8fd36d9d35dfd3e92e409459c108e10a?"
                     className="shrink-0 w-6 aspect-square"
@@ -164,8 +240,8 @@ const About = () => {
                   <input
                     placeholder="Message"
                     name="message"
-                    value={formData.message}
-                    onChange={handleChnage}
+                    value={userMessage}
+                    onChange={(e) => setUserMessage(e.target.value)}
                     required
                     className=" outline-none py-3.5 rounded-xl"
                   />
