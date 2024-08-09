@@ -60,7 +60,7 @@ const Partner = () => {
             },
             900: {
               slidesPerView: 7,
-              spaceBetween: 10,
+              spaceBetween: 15,
             },
           }}
           modules={[Autoplay, Navigation]}
@@ -69,8 +69,8 @@ const Partner = () => {
         >
           {data.map((clint, index) => (
             <SwiperSlide key={index}>
-              <div className="relative max-w-[120px] aspect-[4/2] flex justify-center">
-                <Image loading="lazy" src={clint} alt="client" className="object-contain" />
+              <div className="relative aspect-[3/1.5] w-full h-16 flex justify-center">
+                <Image src={clint} alt="client" className="object-contain py-2" fill />
               </div>
             </SwiperSlide>
           ))}

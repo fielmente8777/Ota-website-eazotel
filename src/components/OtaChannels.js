@@ -31,12 +31,13 @@ const OtaChannels = () => {
       <div className="flex flex-col justify-center p-2.5 bg-[#E8F1FD] rounded-xl">
         <div className="max-md:max-w-full">
           <div className="flex gap-5 max-md:flex-col max-md:gap-0">
-            <div className="flex flex-col w-[34%] max-md:ml-0 max-md:w-full">
+            <div className="flex flex-col w-[34%] max-md:ml-0 max-md:w-full relative aspect-[4/3.3]">
               <Image
-                loading="lazy"
+
                 src={otaImage}
                 alt="ota"
-                className="grow w-full aspect-[1.2] max-md:mt-9"
+                fill
+                className="object-cover rounded-lg"
               />
             </div>
             <div className="flex flex-col ml-5 w-[66%] max-md:ml-0 max-md:w-full">
@@ -72,15 +73,15 @@ const OtaChannels = () => {
                       }}
                       modules={[Autoplay, Navigation]}
                       // className="border border-[#A52323] justify-center items-center"
-                      className=" justify-center items-center"
+                      className="px-2"
                     >
                       {data.map((clint, index) => (
-                        <SwiperSlide key={index}>
-                          <div className="md:min-h-[80px]  h-full flex justify-center items-center">
+                        <SwiperSlide key={index} className="px-4">
+                          <div className="relative aspect-[3/2.2] h-[80px] flex items-center justify-center w-full px-4 py-3">
                             <Image
-                              loading="lazy"
                               src={clint}
-                              className=" max-w-full "
+                              fill
+                              className="object-contain"
                               alt="client"
                             />
                           </div>

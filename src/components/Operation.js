@@ -61,7 +61,7 @@ const Operation = () => {
           {data.map((clint, index) => (
             <SwiperSlide key={index}>
               <div className="relative max-w-[120px] aspect-[4/2] flex justify-center">
-                <Image loading="lazy" src={clint} alt="client" className="object-contain" />
+                <Image src={clint} alt="client" className="object-contain" />
               </div>
             </SwiperSlide>
           ))}

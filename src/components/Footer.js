@@ -36,8 +36,9 @@ const Footer = () => {
             </div>
             <div className="flex flex-col flex-1 justify-center py-0.5 text-base leading-6">
               <Link href="tel:9501868775" className="flex gap-2">
-                <img
-                  loading="lazy"
+                <Image
+                  width={24}
+                  height={24}
                   alt="phone"
                   src="https://cdn.builder.io/api/v1/image/assets/TEMP/6452b289998a3c444eb82762fa4d36aa1727e3c8725bda0eb7df67caddfd5dc3?"
                   className="shrink-0 w-6 aspect-square"
@@ -48,8 +49,9 @@ const Footer = () => {
                 href="mailto:sachin@eazotel.com"
                 className="flex gap-2 mt-5 whitespace-nowrap"
               >
-                <img
-                  loading="lazy"
+                <Image
+                  width={24}
+                  height={24}
                   alt="image"
                   src="https://cdn.builder.io/api/v1/image/assets/TEMP/b59fd20728cbf8d7c5a06380f44cd8dae2eb4de4d50611b696cee2b8559c8299?"
                   className="shrink-0 w-6 aspect-square"
