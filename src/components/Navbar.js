@@ -5,8 +5,8 @@ import Logo from "../../public/EAZOTEL LOGO-09 1.svg";
 const Navbar = () => {
   return (
     <div className="maxwidth flex justify-between items-center w-full">
-      <div className="h-[70px]">
-        <Image src={Logo} alt="eazotel" className="h-[100%]" />
+      <div className="h-[70px] relative aspect-[4/1.6]">
+        <Image src={Logo} alt="eazotel" className="object-contain" fill />
       </div>
       <Link
         href="tel:+919501868775"
