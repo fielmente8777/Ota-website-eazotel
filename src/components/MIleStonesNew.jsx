@@ -84,10 +84,10 @@ const MIleStonesNew = () => {
                 />
               </div>
               <div className="flex flex-col items-center gap-4 justify-center">
-                <h3 className="text-blue-dark text-[2.5rem] font-semibold">
+                <h3 className="blue text-[2rem] font-semibold">
                   {item.number}
                 </h3>
-                <p className="text-blue-dark text-[1.2rem] uppercase">
+                <p className="blue text-[1rem] uppercase">
                   {item.title}
                 </p>
               </div>

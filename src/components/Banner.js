@@ -19,7 +19,7 @@ const Banner = () => {
           <Image src={bannerImg} alt="object" width={412} height={365} />
         </div> */}
           <div className="w-full flex justify-center lg:gap-14 gap-5 flex-col">
-            <h1 className="text-white lg:text-5xl text-3xl font-bold mb-4 max-md:text-center">
+            <h1 className="text-white lg:text-6xl text-3xl font-bold mb-4 max-md:text-center">
               Eazotel - Leading Online Revenue Management Company
             </h1>
             <div className="flex md:flex-row flex-col md:items-center md:gap-8 gap-3">

@@ -9,6 +9,9 @@ import OtaChannels from "../components/OtaChannels";
 import Partner from "../components/Partner";
 import Service from "../components/Service";
 import WhatWeOffer from "../components/WhatWeOffer";
+import CallToAction from "../components/CallToAction";
+import OurClientNew from "../components/OurClientNew";
+import OurServices from "../components/ourServices";
 
 export default function Home() {
   return (
@@ -19,11 +22,13 @@ export default function Home() {
       <div className="flex flex-col gap-14">
         <About />
         <OtaChannels />
-        <Service />
+        <CallToAction />
+        {/* <Service /> */}
+        <OurServices />
+        <OurClientNew />
         <Partner />
         {/* <Operation /> */}
         <ConsultationForm />
-        
       </div>
     </main>
   );

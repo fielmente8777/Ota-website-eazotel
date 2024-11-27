@@ -3935,8 +3935,8 @@ export const RevenueManagement = () => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      width="100"
-      height="100"
+      width="70"
+      height="70"
       viewBox="0 0 100 100"
       fill="none"
     >
@@ -3984,8 +3984,8 @@ export const OtaListIcon = () => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      width="100"
-      height="100"
+      width="70"
+      height="70"
       viewBox="0 0 100 100"
       fill="none"
     >
@@ -4001,8 +4001,8 @@ export const OtaManagement = () => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      width="100"
-      height="100"
+      width="70"
+      height="70"
       viewBox="0 0 100 100"
       fill="none"
     >
@@ -4360,3 +4360,6 @@ export const InfluencerMarketing = () => {
     </svg>
   );
 };
+
+
+

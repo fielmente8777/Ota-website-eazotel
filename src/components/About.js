@@ -89,7 +89,7 @@ const About = () => {
       const data = await axios.post(
         "https://nexon.eazotel.com/eazotel/addcontacts",
         {
-          Domain: "fielmente", // Replace with your actual domain value
+          Domain: "Eazotel", // Replace with your actual domain value
           email: userEmail,
           Name: userName,
           Contact: userPhone,
@@ -127,17 +127,59 @@ const About = () => {
     setOpenPopup(!openPopup);
   };
 
+  const data = [
+    {
+      title: "Maximize Your OTA Potential with Eazotel",
+      desc: "Leverage Eazotel's advanced product, Eazotel, to unlock growth and visibility in the travel industry.",
+    },
+    {
+      title: "Expert OTA Optimization Services",
+      desc: [
+        "Boost your resort or hotel's online presence with tailored optimization strategies.",
+        "Ensure a broader reach to target audiences across global markets.",
+      ],
+    },
+    {
+      title: "Strategic Distribution Channel Management",
+      desc: [
+        "Utilize Eazotel's OTA distribution channel for seamless management of your listings.",
+        "Drive visibility and revenue growth through strategic distribution.",
+      ],
+    },
+    {
+      title: "Compelling and High-Visibility Listings",
+      desc: [
+        "Transform OTA profiles into engaging, high-performing listings that attract and convert.",
+        "Enhance your brand's global appeal and increase booking potential.",
+      ],
+    },
+    {
+      title: "Elevate Your Revenue and Bookings",
+      desc: [
+        "Capture the attention of global travelers and turn browsers into loyal bookers.",
+        "Achieve substantial growth in bookings and revenue with our proven approach.",
+      ],
+    },
+    {
+      title: "Trusted Partner in Your OTA Success",
+      desc: [
+        "Rely on Eazotel to redefine your hotel's online presence and performance.",
+        "Experience the benefits of a comprehensive, dynamic solution for OTA excellence.",
+      ],
+    },
+  ];
+
   return (
     <div className="maxwidth">
       <div className="flex gap-5 max-lg:flex-col max-md:gap-0">
         <div className="flex flex-col lg:w-[65%]">
           <div className="flex flex-col self-stretch my-auto max-md:mt-10 max-md:w-full">
-            <div className="text-4xl font-bold leading-10 blue max-md:w-full">
+            <div className="lg:text-4xl text-2xl font-bold leading-10 blue max-md:w-full">
               <span className="orange">OTA</span> Optimization & Listing
             </div>
-            <div className="mt-6 para text-justify blue  max-md:w-full">
+            {/* <div className="mt-6 para text-justify blue  max-md:w-full">
               Unlock the full potential of Online Travel Agency (OTA) platforms
-              with Fielmente&apos; s product eazotel, your gateway to
+              with Eazotel&apos; s product eazotel, your gateway to
               unparalleled growth and visibility in the Travel industry. Our
               expertly crafted OTA optimization services are designed to
               significantly elevate your resort or hotel&apos;s online presence,
@@ -155,10 +197,30 @@ const About = () => {
               This version aims to be more dynamic and emphasizes the benefits
               and outcomes of your service, creating a more compelling narrative
               for potential clients.
+            </div> */}
+            <div className="mt-6 flex flex-col gap-3 blue max-md:w-full">
+              {data.map((item, index) => (
+                <div key={index}>
+                  <h3 className="text-2xl max-md:text-lg font-medium blue">
+                   {index + 1}. {item.title}
+                  </h3>
+                  <div className="para  max-md:w-full">
+                    <ul className="list-disc ps-8 mt-2 text-sm lg:text-base">
+                      {Array.isArray(item.desc) ? (
+                        item.desc.map((subItem, subIndex) => (
+                          <li key={subIndex}>{subItem}</li>
+                        ))
+                      ) : (
+                        <li>{item.desc}</li>
+                      )}
+                    </ul>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
-        <div className="flex lg:w-[35%]">
+        {/* <div className="flex lg:w-[35%]">
           <div className="flex flex-col w-full justify-center text-base leading-6 para max-md:mt-10">
             <form
               onSubmit={handleSubmit}
@@ -256,7 +318,7 @@ const About = () => {
               </button>
             </form>
           </div>
-        </div>
+        </div> */}
       </div>
     </div>
   );

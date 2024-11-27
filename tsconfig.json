@@ -27,7 +27,7 @@
     ".next/types/**/*.ts",
     "**/*.ts",
     "**/*.tsx"
-, "src/app/thank-you/ThankUPopUp.jsx", "src/components/WhatWeOffer.jsx"  ],
+, "src/app/thank-you/ThankUPopUp.jsx", "src/components/WhatWeOffer.jsx", "src/components/OurClientNew.jsx", "src/components/ourServices.jsx"  ],
   "exclude": [
     "node_modules"
   ]

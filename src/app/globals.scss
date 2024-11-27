@@ -73,10 +73,13 @@ body {
 }
 
 .atoChannel {
-  font-size: 40px;
+  font-size: 2.5rem;
   font-weight: 500;
   line-height: 48px;
   text-align: center;
+  @media (width<=600px) {
+    font-size: 2rem;
+  }
 }
 @layer utilities {
   .no-spinner {
@@ -95,5 +98,22 @@ body {
 
   .no-spinner[type=number] {
       -moz-appearance: textfield;
+  }
+}
+.client-pagination {
+  .swiper-pagination-bullet {
+    background-color: #ffffff;
+    inline-size: 0.7rem;
+    block-size: 0.7rem;
+    opacity: 1;
+    border-radius: 50%;
+    border: 1px solid #f26633;
+  }
+
+  .swiper-pagination-bullet-active {
+    background-color: #f26633;
+    inline-size: 0.7rem;
+    block-size: 0.7rem;
+    border-radius: 0.5rem;
   }
 }

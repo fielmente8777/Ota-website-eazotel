@@ -172,7 +172,7 @@ const Form = () => {
       onSubmit={handleSubmit}
       className="flex flex-col gap-4 max-md:px-4 px-6 py-7 max-md:mt-6 text-lg rounded-lg lg:max-w-[26.875rem] w-full bg-[#F5F5F5]"
     >
-      <h2 className="text-2xl lg:text-4xl font-normal text-blue-dark">
+      <h2 className="text-2xl lg:text-3xl font-normal text-blue-dark">
         Get A <b className="capitalize">FREE</b> Consultation!
       </h2>
       {/* <p className="text-gray-primary max-md:text-sm">
@@ -182,7 +182,7 @@ const Form = () => {
 
       {formData.map((data, index) => (
         <div key={index} className="flex flex-col gap-1">
-          <div className="flex  gap-2 text-gray-primary p-2 border bg-white border-blue-primary rounded-md">
+          <div className="flex  gap-2 text-gray-primary p-2 bg-white rounded-md">
             <label
               htmlFor={data.name}
               className={`${data.tag === "textarea" && "mt-1"}`}

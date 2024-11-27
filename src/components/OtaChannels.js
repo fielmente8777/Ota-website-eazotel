@@ -24,7 +24,7 @@ const OtaChannels = () => {
     expedia,
     goibibo,
     yatra,
-    airBnb,
+    // airBnb,
   ];
   return (
     <div className="maxwidth w-full px-5">
@@ -67,7 +67,7 @@ const OtaChannels = () => {
                       spaceBetween={5}
                       breakpoints={{
                         425: {
-                          slidesPerView: 3,
+                          slidesPerView: 5,
                           spaceBetween: 10,
                         },
                       }}

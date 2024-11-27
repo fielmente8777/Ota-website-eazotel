@@ -6,14 +6,14 @@ const WhatWeOffer = () => {
   return (
     <Section className="lg:py-10">
       <Container>
-        <h2 className="lg:text-4xl text-2xl text-blue-sky font-bold lg:mb-8 mb-5">
+        <h2 className="lg:text-4xl text-2xl blue font-bold lg:mb-8 mb-5">
           What We Offer?
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {data.map((item, index) => (
             <div
               key={index}
-              className="flex flex-col items-center group justify-center gap-4 bg-[#F26633]/10 px-6 py-12 rounded-lg"
+              className="flex flex-col items-center group justify-center gap-4 bg-[#E8F1FD] px-6 py-12 rounded-lg"
             >
               <div className="text-5xl group-hover:-translate-y-3 transition ease-in-out duration-700">{item.icon}</div>
               <h3 className="lg:text-2xl text-lg text-orange-primary capitalize font-bold text-center">
