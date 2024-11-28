@@ -4,7 +4,7 @@ import { OtaListIcon, OtaManagement, RevenueManagement } from "../icons/icons";
 
 const WhatWeOffer = () => {
   return (
-    <Section className="lg:py-10">
+    <Section className="lg:py-10" id={"Offer"}>
       <Container>
         <h2 className="lg:text-4xl text-2xl blue font-bold lg:mb-8 mb-5">
           What We Offer?
@@ -16,7 +16,7 @@ const WhatWeOffer = () => {
               className="flex flex-col items-center group justify-center gap-4 bg-[#E8F1FD] px-6 py-12 rounded-lg"
             >
               <div className="text-5xl group-hover:-translate-y-3 transition ease-in-out duration-700">{item.icon}</div>
-              <h3 className="lg:text-2xl text-lg text-orange-primary capitalize font-bold text-center">
+              <h3 className="lg:text-2xl text-lg orange capitalize font-bold text-center">
                 {item.text1} <br className="hidden lg:block" /> {item.text2}
               </h3>
             </div>

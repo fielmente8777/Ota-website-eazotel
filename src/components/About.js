@@ -2,6 +2,7 @@
 import { useState } from "react";
 import axios from "axios";
 import Image from "next/image";
+import Container from "./Container";
 const About = () => {
   // const host = "https://nexon.eazotel.com/eazotel/addEazotelClientQuery";
   // const host = "https://nexon.eazotel.com/eazotel/addEazotelClientQuery";
@@ -129,10 +130,12 @@ const About = () => {
 
   const data = [
     {
+      src:"/icon/ExpertiseinHospitality.gif",
       title: "Maximize Your OTA Potential with Eazotel",
-      desc: "Leverage Eazotel's advanced product, Eazotel, to unlock growth and visibility in the travel industry.",
+      desc: ["Leverage Eazotel's advanced product, Eazotel, to unlock growth and visibility in the travel industry."],
     },
     {
+      src:"/icon/optseo.gif",
       title: "Expert OTA Optimization Services",
       desc: [
         "Boost your resort or hotel's online presence with tailored optimization strategies.",
@@ -140,6 +143,7 @@ const About = () => {
       ],
     },
     {
+      src:"/icon/StrategicSocial MediaMarketing.gif",
       title: "Strategic Distribution Channel Management",
       desc: [
         "Utilize Eazotel's OTA distribution channel for seamless management of your listings.",
@@ -147,6 +151,7 @@ const About = () => {
       ],
     },
     {
+      src:"/icon/ExceptionalHospitality.gif",
       title: "Compelling and High-Visibility Listings",
       desc: [
         "Transform OTA profiles into engaging, high-performing listings that attract and convert.",
@@ -154,6 +159,7 @@ const About = () => {
       ],
     },
     {
+      src:"/icon/CustomizedHospitality.gif",
       title: "Elevate Your Revenue and Bookings",
       desc: [
         "Capture the attention of global travelers and turn browsers into loyal bookers.",
@@ -161,6 +167,7 @@ const About = () => {
       ],
     },
     {
+      src:"/icon/graph.gif",
       title: "Trusted Partner in Your OTA Success",
       desc: [
         "Rely on Eazotel to redefine your hotel's online presence and performance.",
@@ -170,14 +177,43 @@ const About = () => {
   ];
 
   return (
-    <div className="maxwidth">
-      <div className="flex gap-5 max-lg:flex-col max-md:gap-0">
-        <div className="flex flex-col lg:w-[65%]">
-          <div className="flex flex-col self-stretch my-auto max-md:mt-10 max-md:w-full">
-            <div className="lg:text-4xl text-2xl font-bold leading-10 blue max-md:w-full">
-              <span className="orange">OTA</span> Optimization & Listing
+    <Container>
+      <div className="flex flex-col items-center justify-center gap-5">
+        <div className="">
+          <h2 className="lg:text-4xl text-2xl font-semibold blue">
+            <strong className="orange">OTA</strong> Optimization & Listing
+          </h2>
+        </div>
+        <div className="lg:grid grid-cols-3 gap-4 mt-5">
+          {data.map((item, index) => (
+            <div className="w-full flex flex-col gap-4 border border-gray-300 p-4 rounded-sm  shadow-xl hover:scale-x-95 hover:shadow-lg hover:-translate-y-1 transition ease-in-out duration-700" key={index}>
+              <div className="">
+                <Image src={item.src} alt={item.title} width={85} height={85} />
+              </div>
+              <div className="flex flex-col gap-2">
+                <h3 className="lg:text-2xl blue text-lg font-medium capitalize">{item.title}</h3>
+                {item?.desc?.map((desc, index) => (
+                  <p key={index} className="lg:text-base text-sm blue">{desc}</p>
+                ))}
+              </div>
             </div>
-            {/* <div className="mt-6 para text-justify blue  max-md:w-full">
+          ))}
+        </div>
+      </div>
+    </Container>
+  );
+};
+
+export default About;
+
+// export const OtaCards = () => {
+//   return (
+
+//   )
+// }
+
+{
+  /* <div className="mt-6 para text-justify blue  max-md:w-full">
               Unlock the full potential of Online Travel Agency (OTA) platforms
               with Eazotel&apos; s product eazotel, your gateway to
               unparalleled growth and visibility in the Travel industry. Our
@@ -197,30 +233,11 @@ const About = () => {
               This version aims to be more dynamic and emphasizes the benefits
               and outcomes of your service, creating a more compelling narrative
               for potential clients.
-            </div> */}
-            <div className="mt-6 flex flex-col gap-3 blue max-md:w-full">
-              {data.map((item, index) => (
-                <div key={index}>
-                  <h3 className="text-2xl max-md:text-lg font-medium blue">
-                   {index + 1}. {item.title}
-                  </h3>
-                  <div className="para  max-md:w-full">
-                    <ul className="list-disc ps-8 mt-2 text-sm lg:text-base">
-                      {Array.isArray(item.desc) ? (
-                        item.desc.map((subItem, subIndex) => (
-                          <li key={subIndex}>{subItem}</li>
-                        ))
-                      ) : (
-                        <li>{item.desc}</li>
-                      )}
-                    </ul>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-        {/* <div className="flex lg:w-[35%]">
+            </div> */
+}
+
+{
+  /* <div className="flex lg:w-[35%]">
           <div className="flex flex-col w-full justify-center text-base leading-6 para max-md:mt-10">
             <form
               onSubmit={handleSubmit}
@@ -318,10 +335,5 @@ const About = () => {
               </button>
             </form>
           </div>
-        </div> */}
-      </div>
-    </div>
-  );
-};
-
-export default About;
+        </div> */
+}

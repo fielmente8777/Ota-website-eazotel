@@ -20,7 +20,7 @@ import { usePathname } from "next/navigation";
 const OurClientNew = () => {
   const pathName = usePathname();
   return (
-    <div className="maxwidth">
+    <div className="maxwidth" id="clients">
       <div>
         <h2 className="lg:text-4xl text-2xl font-normal blue text-center">
           Worked with the Best <br />{" "}
@@ -75,8 +75,8 @@ const OurClientNew = () => {
           >
             {ClientImages.map((item, index) => (
               <SwiperSlide key={index} className="p-4">
-                <Link
-                  href={"/"}
+                <div
+                  // href={"/"}
                   className="relative w-full lg:aspect-[4/3.4] aspect-[4/4] h-[8rem] flex justify-center items-center duration-300 cursor-pointer hover:shadow-xl shadow-2xl hover:shadow-white/35 hover:scale-[1.04] rounded-tl-[1.875rem] rounded-br-[1.875rem] overflow-hidden"
                   style={{
                     backgroundColor: `${index == 23
@@ -122,7 +122,7 @@ const OurClientNew = () => {
                         }`,
                     }}
                   />
-                </Link>
+                </div>
               </SwiperSlide>
             ))}
           </Swiper>

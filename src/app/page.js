@@ -12,6 +12,7 @@ import WhatWeOffer from "../components/WhatWeOffer";
 import CallToAction from "../components/CallToAction";
 import OurClientNew from "../components/OurClientNew";
 import OurServices from "../components/ourServices";
+import RevenueServices from "../components/RevenueServices";
 
 export default function Home() {
   return (
@@ -19,14 +20,17 @@ export default function Home() {
       <Banner />
       <MIleStonesNew />
       <WhatWeOffer />
-      <div className="flex flex-col gap-14">
+      <div className="flex flex-col gap-16 mt-3">
         <About />
+        {/* <Service /> */}
+
+        <CallToAction />
+        <OurServices />
+        <RevenueServices />
         <OtaChannels />
         <CallToAction />
-        {/* <Service /> */}
-        <OurServices />
         <OurClientNew />
-        <Partner />
+        {/* <Partner /> */}
         {/* <Operation /> */}
         <ConsultationForm />
       </div>

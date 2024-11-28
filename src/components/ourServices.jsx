@@ -14,7 +14,7 @@ import {
 
 const OurServices = () => {
   return (
-    <Section className="lg:py-10">
+    <Section className="lg:py-10" id="services">
       <Container>
         <h2 className="lg:text-4xl text-3xl text-blue-sky text-center font-semibold lg:mb-9 mb-5">
           Our Services

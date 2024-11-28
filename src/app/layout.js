@@ -1,7 +1,7 @@
 import { Inter } from "next/font/google";
 import "./globals.scss";
 import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
+import Footer from "../components/Footer.js";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
