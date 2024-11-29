@@ -15,10 +15,11 @@ const ThankUPopUp = () => {
     // Google Ads Conversion Tracking
     const script = document.createElement("script");
     script.innerHTML = `
-        gtag('event', 'conversion', {'send_to': 'AW-10860806708/YUWSCO2W-uQZELSE67oo'});
+        gtag('event', 'conversion', {'send_to': 'AW-16640924730/i3XJCNqfpO8ZELq4gf89'});
     `;
     document.head.appendChild(script);
   }, []);
+
   return (
     <section className="">
       <div className="max-w-[1900px] mx-auto">

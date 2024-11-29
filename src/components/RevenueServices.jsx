@@ -34,10 +34,8 @@ const data = [
   "Demand Forecasting",
   "Competitive Analysis",
   "Dynamic Pricing",
-  // "Monthly Meeting",
-  "Competitive Analysis",
+  // "Monthly Meeting",\
   "Promotional Strategies",
-  // "Competitor Analysis",
   "Invoicing Management",
   "Market Segmentation",
 ];

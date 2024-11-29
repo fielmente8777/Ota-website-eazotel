@@ -3,6 +3,8 @@ import "./globals.scss";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer.js";
 import Script from "next/script";
+import Whatsapp from "../components/WhatsApp";
+import Call from "../components/Call";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
@@ -32,6 +34,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <Navbar />
 
         {children}
+        <Whatsapp />
+        <Call />
         <Footer />
 
         <noscript>

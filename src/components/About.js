@@ -162,7 +162,7 @@ const About = () => {
       src:"/icon/CustomizedHospitality.gif",
       title: "Elevate Your Revenue and Bookings",
       desc: [
-        "Capture the attention of global travelers and turn browsers into loyal bookers.",
+        "Capture the attention of global travellers and turn browsers into loyal bookers.",
         "Achieve substantial growth in bookings and revenue with our proven approach.",
       ],
     },

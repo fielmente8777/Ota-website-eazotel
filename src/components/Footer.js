@@ -62,17 +62,17 @@ const Footer = () => {
   ];
   const contactLinks = [
     {
-      title: "Call: +91 95018 68777",
+      title: "Call: +91 95018 68775",
       link: "tel:+919501868775",
     },
     {
       title: "Mail: sachin@eazotel.com",
       link: "mailto:sachin@eazotel.com",
     },
-    {
-      title: "Contact",
-      link: "#contactForm",
-    },
+    // {
+    //   title: "Contact",
+    //   link: "#contactForm",
+    // },
     {
       title: "Free Consultation",
       link: "#contactForm",
