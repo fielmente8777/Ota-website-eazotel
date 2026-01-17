@@ -184,7 +184,7 @@ const About = () => {
             <strong className="orange">OTA</strong> Optimization & Listing
           </h2>
         </div>
-        <div className="lg:grid grid-cols-3 gap-4 mt-5">
+        <div className="grid md:grid-cols-3 grid-cols-1 gap-4 mt-5">
           {data.map((item, index) => (
             <div className="w-full flex flex-col gap-4 border border-gray-300 p-4 rounded-sm  shadow-xl hover:scale-x-95 hover:shadow-lg hover:-translate-y-1 transition ease-in-out duration-700" key={index}>
               <div className="">
