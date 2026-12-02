@@ -6,7 +6,7 @@ function Whatsapp() {
   return (
     <div className="fixed bottom-28 lg:left-10 left-4 z-20 cursor-pointer">
       <Link
-        href="https://wa.me/919501868775?text=Hello+I+would+like+to+know+more+about+Eazotel%21"
+        href="https://wa.me/15558476687?text=Hello+I+would+like+to+know+more+about+Eazotel%21"
         target="_blank"
         rel="noreferrer"
         className="w-12 h-12 rounded-full flex shadow-2xl items-center justify-center bg-[#22c55e] hover:bg-[#16a34a] transition-all hover:shadow-2xl"
@@ -20,4 +20,4 @@ function Whatsapp() {
 
 export default Whatsapp;
 
-// https://api.whatsapp.com/send/?phone=919501868775&text=Hello+I+would+like+to+know+more+about+Fielmente+Hospitality+Marketing+Agency%21&type=phone_number&app_absent=0
+// https://api.whatsapp.com/send/?phone=15558476687&text=Hello+I+would+like+to+know+more+about+Fielmente+Hospitality+Marketing+Agency%21&type=phone_number&app_absent=0
