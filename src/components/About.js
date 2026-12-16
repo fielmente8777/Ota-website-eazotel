@@ -88,17 +88,20 @@ const About = () => {
     try {
       setLoader(true);
       const data = await axios.post(
-        "https://nexon.eazotel.com/eazotel/addcontacts",
+        "https://gn.eazotel.com/api/v1/public/leads",
         {
-          Domain: "Eazotel", // Replace with your actual domain value
+          // Eazotel's own account, the same one eazotel.com's forms use
+          domain: "fielmente",
           email: userEmail,
-          Name: userName,
-          Contact: userPhone,
-          Subject: userHotelName,
-          Description: userMessage,
+          name: userName,
+          phone: userPhone,
+          subject: userHotelName,
+          message: userMessage,
+          source: "webform",
+          sourceUrl: window.location.href,
         }
       );
-      if (data.status) {
+      if (data.data?.success) {
         setLoader(false);
         // router.push('/thank-you');
         setPopupMsg("You information has been Received");
